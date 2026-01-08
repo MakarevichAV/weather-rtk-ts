@@ -3,7 +3,7 @@ import {useGetWeatherByCityQuery} from "../features/api/weatherActions.ts";
 
 const Weather = () => {
     const city = useAppSelector(state => state.city);
-    const {data, error, isLoading} = useGetWeatherByCityQuery(city);
+    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city);
 
     if (!city) {
         return (
@@ -29,12 +29,12 @@ const Weather = () => {
 
     return (
         <div className={'infoWeath'}>
-            {!!data &&
+            {!!weather &&
                 <>
-                    <p>Location: {data.sys.country}, {data.name}</p>
-                    <p>Temp: {data.main.temp}</p>
-                    <p>Pressure: {data.main.pressure}</p>
-                    <p>Sunset: {new Date(data.sys.sunset).toLocaleTimeString()}</p>
+                    <p>Location: {weather.country}, {weather.city}</p>
+                    <p>Temp: {weather.temp}</p>
+                    <p>Pressure: {weather.pressure}</p>
+                    <p>Sunset: {new Date(weather.sunset).toLocaleTimeString()}</p>
                 </>
             }
 
