@@ -8,6 +8,7 @@ export const weatherApi = createApi({
     endpoints: build => ({
         getWeatherByCity: build.query<WeatherInfo,string>({
             query: (city: string) => `?q=${city}&appid=${api_key}&units=metric`,
+            keepUnusedDataFor: 20,
             transformResponse: (data: WeatherResponseInfo) => ({
                 city: data.name,
                 country: data.sys.country,
